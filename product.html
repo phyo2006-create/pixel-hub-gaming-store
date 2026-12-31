@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixel Hub - Products</title>
+  <title>Pixel Hub - Product Catalog</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -147,12 +147,26 @@
       z-index: 1001;
     }
 
+    .dropdown-menu::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -18px;
+      height: 18px;
+    }
+
     .has-dropdown:hover .dropdown-menu,
     .has-dropdown.open .dropdown-menu {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       transform: translateX(-50%) translateY(0);
+    }
+
+    .menu-col-items {
+      display: flex;
+      flex-direction: column;
     }
 
     .menu-col-title a {
@@ -170,26 +184,26 @@
       color: var(--gold);
     }
 
-    .menu-col-items small {
+    .menu-col-items > a:not(.menu-col-title a) {
       display: block;
       color: var(--text-muted);
+      text-decoration: none;
       font-size: 0.82rem;
       margin-bottom: 8px;
-      cursor: pointer;
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .menu-col-items small:hover {
+    .menu-col-items > a:not(.menu-col-title a):hover {
       color: #fff;
       transform: translateX(4px);
     }
 
-    .menu-col-items small.text-gold {
+    .menu-col-items > a.text-gold {
       color: var(--gold);
       font-weight: 600;
     }
 
-    /* --- SEARCH & CART --- */
+    /* --- SEARCH, CART & PROFILE --- */
     .search-cart-container {
       display: flex;
       align-items: center;
@@ -203,13 +217,13 @@
       background-color: rgba(255, 255, 255, 0.05);
       color: #fff;
       outline: none;
-      width: 185px;
+      width: 175px;
       font-size: 0.85rem;
       transition: all 0.3s ease;
     }
 
     .search-box:focus {
-      width: 225px;
+      width: 215px;
       border-color: var(--gold);
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
     }
@@ -243,6 +257,123 @@
       padding: 0 4px;
     }
 
+    /* --- PROFILE ICON & DROPDOWN --- */
+    .profile-wrapper {
+      position: relative;
+    }
+
+    .profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid transparent;
+      color: var(--gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .profile-btn i {
+      font-size: 1.35rem;
+    }
+
+    .profile-btn:hover {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .profile-name {
+      color: var(--text-main);
+      max-width: 90px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-name:empty {
+      display: none;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      min-width: 210px;
+      background: rgba(16, 17, 22, 0.98);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+      z-index: 1005;
+    }
+
+    .profile-wrapper.open .profile-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .profile-info {
+      padding: 8px 10px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .profile-info strong {
+      display: block;
+      color: var(--gold-bright);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+    }
+
+    .profile-info small {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .profile-dropdown a,
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.84rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .profile-dropdown a:hover,
+    .logout-btn:hover {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+    }
+
+    .logout-btn {
+      color: #ff7b7b;
+      margin-top: 4px;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 107, 107, 0.14);
+      color: #ff9a9a;
+    }
+
     .hamburger {
       display: none;
       background: none;
@@ -252,118 +383,86 @@
       cursor: pointer;
     }
 
-    /* --- PAGE BANNER --- */
-    .page-banner {
-      position: relative;
-      padding: 72px 0 56px;
-      background:
-        linear-gradient(180deg, rgba(8, 8, 10, 0.72) 0%, var(--bg-dark) 100%),
-        radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.16), transparent 55%),
-        radial-gradient(circle at 80% 20%, rgba(0, 112, 209, 0.18), transparent 50%),
-        var(--bg-surface);
+    /* --- CATALOG HEADER & FILTERS --- */
+    .catalog-hero {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.1) 0%, var(--bg-dark) 100%);
       border-bottom: 1px solid var(--border-subtle);
+      padding: 60px 0 40px;
       text-align: center;
     }
 
-    .banner-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
+    .catalog-eyebrow {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .page-banner h1 {
-      font-size: clamp(2rem, 4.2vw, 3.2rem);
-      font-weight: 900;
-      margin-bottom: 12px;
-      color: #fff;
-    }
-
-    .page-banner h1 span {
       color: var(--gold);
-      text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+      display: block;
+      margin-bottom: 8px;
     }
 
-    .page-banner p {
+    .catalog-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .catalog-hero p {
       color: var(--text-muted);
-      max-width: 620px;
+      font-size: 0.98rem;
+      max-width: 560px;
       margin: 0 auto;
-      font-size: 1rem;
     }
 
-    /* --- FILTER BAR --- */
-    .toolbar {
+    .filter-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      padding: 36px 0 28px;
+      padding: 30px 0 24px;
     }
 
-    .filter-pills {
+    .category-pills {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .filter-btn {
+    .pill-btn {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      padding: 9px 18px;
-      border-radius: 999px;
       font-family: 'Orbitron', sans-serif;
       font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      padding: 9px 16px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
-    .filter-btn:hover {
+    .pill-btn:hover,
+    .pill-btn.active {
       border-color: var(--gold);
-      color: #fff;
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
       color: #0b0b0b;
-      border-color: var(--gold);
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
     }
 
-    .results-count {
-      font-size: 0.88rem;
+    .result-count {
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
-    .results-count strong {
-      color: var(--gold-bright);
-    }
-
-    /* --- PRODUCTS GRID --- */
-    .products-section {
-      padding: 0 0 90px;
-      min-height: 60vh;
-    }
-
+    /* --- PRODUCT GRID --- */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 24px;
+      padding-bottom: 80px;
     }
 
-    .product-card {
+    .game-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
@@ -371,39 +470,32 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      animation: fadeUp 0.5s ease both;
     }
 
-    .product-card.hidden {
-      display: none;
-    }
-
-    .product-card:hover {
+    .game-card:hover {
       transform: translateY(-7px);
       border-color: var(--border-gold);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.14);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 175, 55, 0.12);
     }
 
-    .product-thumb {
+    .game-thumb {
       position: relative;
-      aspect-ratio: 4 / 3;
+      height: 205px;
       overflow: hidden;
-      background-color: #1e1e24;
     }
 
-    .product-thumb img {
+    .game-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
       transition: transform 0.5s ease;
     }
 
-    .product-card:hover .product-thumb img {
-      transform: scale(1.07);
+    .game-card:hover .game-thumb img {
+      transform: scale(1.08);
     }
 
-    .product-badge {
+    .game-badge {
       position: absolute;
       top: 12px;
       left: 12px;
@@ -412,50 +504,55 @@
       border: 1px solid var(--border-gold);
       color: var(--gold-bright);
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
       text-transform: uppercase;
     }
 
-    .product-body {
-      padding: 16px;
+    .game-body {
+      padding: 18px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
 
-    .product-meta {
+    .game-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .product-rating {
+    .game-rating {
       color: var(--gold);
       font-weight: 600;
     }
 
-    .product-title {
-      font-size: 0.94rem;
+    .game-title {
+      font-size: 0.98rem;
       color: #fff;
-      margin-bottom: 14px;
-      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .game-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
       flex-grow: 1;
     }
 
-    .product-footer {
+    .game-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
     }
 
-    .product-price {
+    .game-price {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.05rem;
       font-weight: 700;
@@ -466,10 +563,10 @@
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid var(--border-gold);
       color: var(--gold);
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 8px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -483,17 +580,18 @@
       color: #0b0b0b;
     }
 
-    .empty-state {
-      display: none;
+    .no-results {
+      grid-column: 1 / -1;
       text-align: center;
       padding: 60px 20px;
       color: var(--text-muted);
     }
 
-    .empty-state i {
+    .no-results i {
       font-size: 2.5rem;
       color: var(--gold);
       margin-bottom: 12px;
+      display: block;
     }
 
     /* --- FOOTER --- */
@@ -614,21 +712,10 @@
       color: var(--gold);
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     /* --- RESPONSIVE --- */
-    @media (max-width: 1100px) {
+    @media (max-width: 1024px) {
       .products-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -688,20 +775,23 @@
         display: grid;
       }
 
-      .products-grid,
       .footer-columns {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       .products-grid,
       .footer-columns {
         grid-template-columns: 1fr;
       }
 
       .search-box {
-        width: 130px;
+        width: 120px;
+      }
+
+      .profile-name {
+        display: none;
       }
     }
   </style>
@@ -719,39 +809,39 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="./index.html">Home</a></li>
       <li class="has-dropdown" id="menuDropdown">
-        <a href="#" class="active" id="menuToggle">Menu <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
+        <a href="./product.html?cat=all" class="active" id="menuToggle">Menu <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
         <div class="dropdown-menu">
           <div class="menu-col-items">
             <div class="menu-col-title"><a href="./product.html?cat=playstation">PlayStation</a></div>
-            <small onclick="location.href='./product.html?cat=playstation'">PlayStation 4 Games</small>
-            <small onclick="location.href='./product.html?cat=playstation'">PlayStation 5 Games</small>
-            <small class="text-gold" onclick="location.href='./product.html?cat=playstation'">More</small>
+            <a href="./product.html?cat=playstation&amp;q=ps4">PlayStation 4 Games</a>
+            <a href="./product.html?cat=playstation&amp;q=ps5">PlayStation 5 Games</a>
+            <a href="./product.html?cat=playstation" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
             <div class="menu-col-title"><a href="./product.html?cat=accessories">Gaming Accessories</a></div>
-            <small onclick="location.href='./product.html?cat=accessories'">Consoles</small>
-            <small onclick="location.href='./product.html?cat=accessories'">Controllers</small>
-            <small class="text-gold" onclick="location.href='./product.html?cat=accessories'">More</small>
+            <a href="./product.html?cat=accessories&amp;q=console">Consoles</a>
+            <a href="./product.html?cat=accessories&amp;q=controller">Controllers</a>
+            <a href="./product.html?cat=accessories" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
             <div class="menu-col-title"><a href="./product.html?cat=nintendo">NINTENDO</a></div>
-            <small onclick="location.href='./product.html?cat=nintendo'">Switch Console</small>
-            <small onclick="location.href='./product.html?cat=nintendo'">Switch Games</small>
-            <small onclick="location.href='./product.html?cat=nintendo'">AMIIBO</small>
+            <a href="./product.html?cat=nintendo&amp;q=switch">Switch Console</a>
+            <a href="./product.html?cat=nintendo&amp;q=switch">Switch Games</a>
+            <a href="./product.html?cat=nintendo&amp;q=amiibo">AMIIBO</a>
           </div>
           <div class="menu-col-items">
             <div class="menu-col-title"><a href="./product.html?cat=peripherals">Gaming Peripherals</a></div>
-            <small onclick="location.href='./product.html?cat=peripherals'">Controllers</small>
-            <small onclick="location.href='./product.html?cat=peripherals'">Gaming Chair</small>
-            <small onclick="location.href='./product.html?cat=peripherals'">Headset &amp; Graphic Card</small>
-            <small class="text-gold" onclick="location.href='./product.html?cat=peripherals'">More</small>
+            <a href="./product.html?cat=peripherals&amp;q=controller">Controllers</a>
+            <a href="./product.html?cat=peripherals&amp;q=chair">Gaming Chair</a>
+            <a href="./product.html?cat=peripherals&amp;q=headset">Headset &amp; Graphic Card</a>
+            <a href="./product.html?cat=peripherals" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
             <div class="menu-col-title"><a href="./product.html?cat=package">Package</a></div>
-            <small onclick="location.href='./product.html?cat=package'">Platinum Package</small>
-            <small onclick="location.href='./product.html?cat=package'">Gold Package</small>
-            <small onclick="location.href='./product.html?cat=package'">Diamond Package</small>
-            <small class="text-gold" onclick="location.href='./product.html?cat=package'">More</small>
+            <a href="./product.html?cat=package&amp;q=platinum">Platinum Package</a>
+            <a href="./product.html?cat=package&amp;q=gold">Gold Package</a>
+            <a href="./product.html?cat=package&amp;q=diamond">Diamond Package</a>
+            <a href="./product.html?cat=package" class="text-gold">More</a>
           </div>
         </div>
       </li>
@@ -760,47 +850,68 @@
     </ul>
 
     <div class="search-cart-container">
-      <input type="search" id="searchInput" placeholder="Search products..." class="search-box" aria-label="Search products">
+      <input type="search" id="navSearch" placeholder="Search games..." class="search-box" aria-label="Search games">
+
       <a href="./checkout.html" class="cart-icon" aria-label="Shopping Cart">
         <i class="fa-solid fa-cart-shopping"></i>
         <span class="cart-badge" id="cartBadge">0</span>
       </a>
+
+      <!-- Profile Icon / Account Dropdown -->
+      <div class="profile-wrapper" id="profileWrapper">
+        <button type="button" class="profile-btn" id="profileBtn" aria-label="User Profile">
+          <i class="fa-solid fa-circle-user"></i>
+          <span class="profile-name" id="profileName"></span>
+        </button>
+
+        <div class="profile-dropdown" id="profileDropdown">
+          <div id="loggedOutMenu">
+            <a href="./register.html?mode=signin"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+            <a href="./register.html"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+          </div>
+          <div id="loggedInMenu" style="display: none;">
+            <div class="profile-info">
+              <strong id="dropdownUserName">Gamer</strong>
+              <small id="dropdownUserPlan">Free Account</small>
+            </div>
+            <a href="./checkout.html"><i class="fa-solid fa-box"></i> My Cart &amp; Orders</a>
+            <a href="./index.html#packages"><i class="fa-solid fa-crown"></i> Upgrade Package</a>
+            <button type="button" id="logoutBtn" class="logout-btn">
+              <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </nav>
 
-  <!-- PAGE HERO BANNER -->
-  <header class="page-banner">
+  <!-- CATALOG HEADER -->
+  <header class="catalog-hero">
     <div class="container">
-      <span class="banner-pill"><i class="fa-solid fa-layer-group"></i> Pixel Hub Catalog</span>
-      <h1 id="bannerTitle">ALL <span>PRODUCTS</span></h1>
-      <p id="bannerDesc">Browse PlayStation titles, gaming accessories, Nintendo gear, peripherals, and bundles.</p>
+      <span class="catalog-eyebrow">Pixel Hub Store</span>
+      <h1 id="catalogTitle">All Products</h1>
+      <p>Browse games, consoles, pro peripherals, and membership packages. Add a package to unlock automatic discounts at checkout.</p>
     </div>
   </header>
 
-  <!-- PRODUCTS SECTION -->
-  <section class="products-section">
-    <div class="container">
-      <div class="toolbar">
-        <div class="filter-pills" id="filterPills">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="playstation">PlayStation</button>
-          <button class="filter-btn" data-filter="accessories">Gaming Accessories</button>
-          <button class="filter-btn" data-filter="nintendo">NINTENDO</button>
-          <button class="filter-btn" data-filter="peripherals">Gaming Peripherals</button>
-          <button class="filter-btn" data-filter="package">Package</button>
-        </div>
-        <div class="results-count">Showing <strong id="countNum">20</strong> products</div>
+  <!-- FILTER BAR & PRODUCT GRID -->
+  <main class="container">
+    <div class="filter-bar">
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="pill-btn active" data-cat="all">All</button>
+        <button type="button" class="pill-btn" data-cat="playstation">PlayStation</button>
+        <button type="button" class="pill-btn" data-cat="nintendo">Nintendo</button>
+        <button type="button" class="pill-btn" data-cat="accessories">Accessories</button>
+        <button type="button" class="pill-btn" data-cat="peripherals">Peripherals</button>
+        <button type="button" class="pill-btn" data-cat="package">Packages</button>
       </div>
-
-      <div class="products-grid" id="productsGrid"></div>
-
-      <div class="empty-state" id="emptyState">
-        <i class="fa-solid fa-ghost"></i>
-        <h3>No products found</h3>
-        <p>Try clearing your search or choosing another category.</p>
-      </div>
+      <span class="result-count" id="resultCount">Showing 0 items</span>
     </div>
-  </section>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer-section">
@@ -852,67 +963,191 @@
   </div>
 
   <script>
-    const products = [
-      // PlayStation
-      { img: './productimg/1.jpg',  title: 'Cyberpunk 2077: Phantom Liberty (PS5)', cat: 'playstation', badge: 'Hot',        price: '$59.99', rating: '4.9' },
-      { img: './productimg/2.jpg',  title: 'God of War Ragnarök (PS5)',             cat: 'playstation', badge: 'Bestseller', price: '$69.99', rating: '4.9' },
-      { img: './productimg/3.jpg',  title: 'Marvel’s Spider-Man 2 (PS5)',           cat: 'playstation', badge: 'New',        price: '$69.99', rating: '4.8' },
-      { img: './productimg/5.jpg',  title: 'The Last of Us Part II (PS4)',          cat: 'playstation', badge: 'Classic',    price: '$39.99', rating: '4.8' },
-
-      // Gaming Accessories (dedicated hardware/accessory photography)
-      { img: 'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80', title: 'DualSense Wireless Controller',       cat: 'accessories', badge: 'Gear',       price: '$69.99', rating: '4.8' },
-      { img: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80', title: 'PlayStation 5 Slim Console',          cat: 'accessories', badge: 'Console',    price: '$449.00', rating: '4.9' },
-      { img: 'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80', title: 'Pulse Wireless Gaming Headset',       cat: 'accessories', badge: 'Audio',      price: '$149.00', rating: '4.7' },
-      { img: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80', title: 'Dual Charging Dock & Cable Kit',      cat: 'accessories', badge: 'Bundle',     price: '$34.99', rating: '4.7' },
-
-      // NINTENDO
-      { img: 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=800&q=80', title: 'Nintendo Switch OLED Console',        cat: 'nintendo',    badge: 'Popular',    price: '$349.00', rating: '4.9' },
-      { img: './productimg/7.jpg',  title: 'Adventure Quest Switch Edition',      cat: 'nintendo',    badge: 'Switch',     price: '$54.99', rating: '4.8' },
-      { img: './productimg/9.jpg',  title: 'Kart Circuit Deluxe (Switch)',        cat: 'nintendo',    badge: 'Party',      price: '$49.99', rating: '4.8' },
-      { img: './productimg/11.jpg', title: 'Collector Amiibo Figure Pack',        cat: 'nintendo',    badge: 'Amiibo',     price: '$24.99', rating: '4.7' },
-
-      // Gaming Peripherals
-      { img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80', title: 'RGB Mechanical Keyboard & Mouse Kit', cat: 'peripherals', badge: 'New',        price: '$119.00', rating: '4.8' },
-      { img: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=800&q=80', title: 'Pro Ergonomic Gaming Chair',          cat: 'peripherals', badge: 'Comfort',    price: '$279.00', rating: '4.7' },
-      { img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80', title: 'RTX Esports Graphics Card',           cat: 'peripherals', badge: 'Hardware',   price: '$599.00', rating: '4.9' },
-      { img: './productimg/14.jpg', title: 'Ultra-Low Latency Pro Controller',    cat: 'peripherals', badge: 'Pro',        price: '$179.99', rating: '4.8' },
-
-      // Package
-      { img: './productimg/15.jpg', title: 'Gold Gaming Package',                 cat: 'package',     badge: 'Monthly',    price: '$19.00', rating: '4.7' },
-      { img: './productimg/16.jpg', title: 'Platinum Gaming Package',             cat: 'package',     badge: 'Best Value', price: '$39.00', rating: '4.9' },
-      { img: './productimg/17.jpg', title: 'Diamond Gaming Package',              cat: 'package',     badge: 'VIP',        price: '$69.00', rating: '4.9' },
-      { img: './productimg/6.jpg',  title: 'Starter Console + 2 Games Bundle',    cat: 'package',     badge: 'Save 15%',   price: '$499.00', rating: '4.8' }
+    const PRODUCTS = [
+      {
+        title: 'The Last of Us x PS5',
+        category: 'playstation',
+        platform: 'PS5 Game',
+        badge: 'Bestseller',
+        rating: '4.9',
+        price: 200,
+        desc: 'Remastered survival action-adventure built for PlayStation 5.',
+        img: './porsche-911-turbo-cyberpunk-2077-johnny-silverhands-9t-1920x1080.jpg'
+      },
+      {
+        title: 'GTA V PS5',
+        category: 'playstation',
+        platform: 'PS5 Game',
+        badge: 'Hot Deal',
+        rating: '4.9',
+        price: 200,
+        desc: 'Enhanced Los Santos open-world action with 60fps performance.',
+        img: './cyberpunk-2077-v-4k-ef-1920x1080.jpg'
+      },
+      {
+        title: 'Cyber Arena Pro (PS4)',
+        category: 'playstation',
+        platform: 'PS4 Game',
+        badge: 'Classic',
+        rating: '4.7',
+        price: 129,
+        desc: 'Competitive shooter edition with bonus weapon skins.',
+        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'PlayStation 5 Slim Console',
+        category: 'accessories',
+        platform: 'Console',
+        badge: 'Top Pick',
+        rating: '4.8',
+        price: 2099,
+        desc: '4K 120Hz gaming with ultra-fast SSD and DualSense haptics.',
+        img: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Stealth Pro Controller',
+        category: 'accessories',
+        platform: 'Controller',
+        badge: 'Limited',
+        rating: '4.9',
+        price: 299,
+        desc: 'Custom remappable back paddles, matte grip, and 40hr battery.',
+        img: 'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Nintendo Switch OLED',
+        category: 'nintendo',
+        platform: 'Switch Console',
+        badge: 'Popular',
+        rating: '4.9',
+        price: 1399,
+        desc: '7-inch vibrant OLED screen with enhanced audio and wide stand.',
+        img: 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Switch Amiibo Figure Set',
+        category: 'nintendo',
+        platform: 'AMIIBO',
+        badge: 'Collectible',
+        rating: '4.8',
+        price: 149,
+        desc: 'Unlock exclusive in-game gear and bonuses on Nintendo Switch.',
+        img: 'https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'RGB Mechanical Kit',
+        category: 'peripherals',
+        platform: 'Keyboard & Mouse',
+        badge: 'New',
+        rating: '4.7',
+        price: 449,
+        desc: 'Low-latency tactile keyboard and ultra-lightweight wireless mouse.',
+        img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Pro Studio Gaming Headset',
+        category: 'peripherals',
+        platform: 'Headset',
+        badge: 'Pro Gear',
+        rating: '4.8',
+        price: 359,
+        desc: '7.1 surround sound with noise-canceling boom microphone.',
+        img: 'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Ergonomic Gaming Chair',
+        category: 'peripherals',
+        platform: 'Gaming Chair',
+        badge: 'Comfort',
+        rating: '4.7',
+        price: 799,
+        desc: '4D armrests, lumbar memory cushion, and full 180° recline.',
+        img: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Gold Package',
+        category: 'package',
+        platform: 'Membership · 5% Off',
+        badge: '5% OFF',
+        rating: '4.8',
+        price: 85,
+        desc: '2 indie game keys monthly plus automatic 5% checkout discount.',
+        img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Platinum Package',
+        category: 'package',
+        platform: 'Membership · 15% Off',
+        badge: '15% OFF',
+        rating: '4.9',
+        price: 175,
+        desc: '1 AAA + 2 indie keys monthly plus automatic 15% checkout discount.',
+        img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Diamond Package',
+        category: 'package',
+        platform: 'Membership · 25% Off',
+        badge: '25% OFF',
+        rating: '5.0',
+        price: 310,
+        desc: '2 AAA titles + mystery box plus automatic 25% checkout discount.',
+        img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80'
+      }
     ];
 
-    const catLabels = {
-      playstation: 'PlayStation',
-      accessories: 'Gaming Accessories',
-      nintendo: 'NINTENDO',
-      peripherals: 'Gaming Peripherals',
-      package: 'Package'
-    };
-
-    const bannerCopy = {
-      all:         { title: 'ALL <span>PRODUCTS</span>',             desc: 'Browse PlayStation titles, gaming accessories, Nintendo gear, peripherals, and bundles.' },
-      playstation: { title: 'PLAYSTATION <span>COLLECTION</span>',   desc: 'PS5 & PS4 blockbuster titles ready for instant checkout.' },
-      accessories: { title: 'GAMING <span>ACCESSORIES</span>',     desc: 'Controllers, consoles, charging docks, and wireless audio gear.' },
-      nintendo:    { title: 'NINTENDO <span>COLLECTION</span>',      desc: 'Switch consoles, portable titles, and collectible Amiibo.' },
-      peripherals: { title: 'GAMING <span>PERIPHERALS</span>',     desc: 'Mechanical kits, gaming chairs, headsets, and GPUs.' },
-      package:     { title: 'GAMING <span>PACKAGES</span>',        desc: 'Gold, Platinum, Diamond, and bundle deals for bigger savings.' }
-    };
-
-    const grid = document.getElementById('productsGrid');
-    const countNum = document.getElementById('countNum');
-    const emptyState = document.getElementById('emptyState');
-    const searchInput = document.getElementById('searchInput');
+    const productsGrid = document.getElementById('productsGrid');
+    const catalogTitle = document.getElementById('catalogTitle');
+    const resultCount = document.getElementById('resultCount');
+    const navSearch = document.getElementById('navSearch');
     const cartBadge = document.getElementById('cartBadge');
-    const bannerTitle = document.getElementById('bannerTitle');
-    const bannerDesc = document.getElementById('bannerDesc');
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
 
-    let cartCount = parseInt(localStorage.getItem('pixelhub_cart_count') || '0', 10);
-    cartBadge.textContent = cartCount;
+    // Profile dropdown elements
+    const profileWrapper = document.getElementById('profileWrapper');
+    const profileBtn = document.getElementById('profileBtn');
+    const profileName = document.getElementById('profileName');
+    const loggedOutMenu = document.getElementById('loggedOutMenu');
+    const loggedInMenu = document.getElementById('loggedInMenu');
+    const dropdownUserName = document.getElementById('dropdownUserName');
+    const dropdownUserPlan = document.getElementById('dropdownUserPlan');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Shared cart helpers
+    function getCart() {
+      return JSON.parse(localStorage.getItem('pixelhub_cart') || '[]');
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('pixelhub_cart', JSON.stringify(cart));
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      localStorage.setItem('pixelhub_cart_count', totalQty);
+      cartBadge.textContent = totalQty;
+    }
+
+    function addProductToCart(index) {
+      const p = PRODUCTS[index];
+      if (!p) return;
+      const cart = getCart();
+      const existing = cart.find((item) => item.title === p.title);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          title: p.title,
+          platform: p.platform,
+          price: p.price,
+          qty: 1,
+          img: p.img
+        });
+      }
+
+      saveCart(cart);
+      showToast(`${p.title} added to cart`);
+    }
 
     let toastTimer;
     function showToast(msg) {
@@ -922,85 +1157,121 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    grid.innerHTML = products.map((p, i) => `
-      <article class="product-card" data-cat="${p.cat}" data-title="${p.title.toLowerCase()}" style="animation-delay:${(i % 8) * 0.05}s">
-        <div class="product-thumb">
-          <img src="${p.img}" alt="${p.title}" loading="lazy">
-          <span class="product-badge">${p.badge}</span>
-        </div>
-        <div class="product-body">
-          <div class="product-meta">
-            <span>${catLabels[p.cat]}</span>
-            <span class="product-rating"><i class="fa-solid fa-star"></i> ${p.rating}</span>
-          </div>
-          <h3 class="product-title">${p.title}</h3>
-          <div class="product-footer">
-            <span class="product-price">${p.price}</span>
-            <button class="btn-cart" onclick="addToCart('${p.title.replace(/'/g, "\\'")}')">
-              <i class="fa-solid fa-cart-plus"></i> Add
-            </button>
-          </div>
-        </div>
-      </article>
-    `).join('');
+    // URL query parameters
+    const params = new URLSearchParams(window.location.search);
+    let activeCat = (params.get('cat') || 'all').toLowerCase();
+    let searchQuery = (params.get('q') || '').trim().toLowerCase();
+    navSearch.value = params.get('q') || '';
 
-    window.addToCart = function(title) {
-      cartCount++;
-      localStorage.setItem('pixelhub_cart_count', cartCount);
-      cartBadge.textContent = cartCount;
-      showToast(`${title} added to cart`);
+    const CAT_LABELS = {
+      all: 'All Products',
+      playstation: 'PlayStation',
+      nintendo: 'Nintendo',
+      accessories: 'Gaming Accessories',
+      peripherals: 'Gaming Peripherals',
+      package: 'Gaming Packages'
     };
 
-    let activeFilter = 'all';
-
-    function updateBanner(filter) {
-      const info = bannerCopy[filter] || bannerCopy.all;
-      bannerTitle.innerHTML = info.title;
-      bannerDesc.textContent = info.desc;
-    }
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      const cards = document.querySelectorAll('.product-card');
-      let visible = 0;
-
-      cards.forEach((card) => {
-        const matchCat = activeFilter === 'all' || card.dataset.cat === activeFilter;
-        const matchQuery = !query || card.dataset.title.includes(query);
-        if (matchCat && matchQuery) {
-          card.classList.remove('hidden');
-          visible++;
-        } else {
-          card.classList.add('hidden');
-        }
+    function renderProducts() {
+      const filtered = PRODUCTS.map((p, idx) => ({ ...p, idx })).filter((p) => {
+        const matchesCat = activeCat === 'all' || p.category === activeCat;
+        const haystack = `${p.title} ${p.platform} ${p.desc} ${p.category}`.toLowerCase();
+        const matchesQuery = !searchQuery || haystack.includes(searchQuery);
+        return matchesCat && matchesQuery;
       });
 
-      countNum.textContent = visible;
-      emptyState.style.display = visible === 0 ? 'block' : 'none';
-      updateBanner(activeFilter);
+      catalogTitle.textContent = CAT_LABELS[activeCat] || 'All Products';
+      resultCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cat === activeCat);
+      });
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = `
+          <div class="no-results">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <p>No products matched your filter. Try another category or clear your search.</p>
+          </div>
+        `;
+        return;
+      }
+
+      productsGrid.innerHTML = filtered.map((p) => `
+        <article class="game-card">
+          <div class="game-thumb">
+            <img src="${p.img}" alt="${p.title}">
+            <span class="game-badge">${p.badge}</span>
+          </div>
+          <div class="game-body">
+            <div class="game-meta">
+              <span>${p.platform}</span>
+              <span class="game-rating"><i class="fa-solid fa-star"></i> ${p.rating}</span>
+            </div>
+            <h3 class="game-title">${p.title}</h3>
+            <p class="game-desc">${p.desc}</p>
+            <div class="game-footer">
+              <span class="game-price">${p.price} RM</span>
+              <button type="button" class="btn-cart" onclick="addProductToCart(${p.idx})">
+                <i class="fa-solid fa-cart-plus"></i> Add
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
     }
 
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
+    // Category pill clicks
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
-        applyFilters();
+        activeCat = btn.dataset.cat;
+        renderProducts();
       });
     });
 
-    searchInput.addEventListener('input', applyFilters);
+    // Live search
+    navSearch.addEventListener('input', () => {
+      searchQuery = navSearch.value.trim().toLowerCase();
+      renderProducts();
+    });
 
-    const params = new URLSearchParams(window.location.search);
-    const urlCat = params.get('cat');
-    if (urlCat && bannerCopy[urlCat]) {
-      activeFilter = urlCat;
-      document.querySelectorAll('.filter-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.filter === urlCat);
-      });
-      applyFilters();
+    // Profile dropdown sync
+    function renderProfile() {
+      const saved = localStorage.getItem('pixelhub_user');
+      if (saved) {
+        const user = JSON.parse(saved);
+        const firstName = (user.name || 'Player').split(' ')[0];
+        profileName.textContent = firstName;
+        dropdownUserName.textContent = user.name || 'Player';
+        dropdownUserPlan.textContent = user.plan || 'Free Account';
+        loggedOutMenu.style.display = 'none';
+        loggedInMenu.style.display = 'block';
+      } else {
+        profileName.textContent = '';
+        loggedOutMenu.style.display = 'block';
+        loggedInMenu.style.display = 'none';
+      }
     }
 
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileWrapper.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileWrapper.contains(e.target)) {
+        profileWrapper.classList.remove('open');
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('pixelhub_user');
+      profileWrapper.classList.remove('open');
+      renderProfile();
+      showToast('Signed out successfully.');
+    });
+
+    // Mobile nav toggle
     document.getElementById('hamburgerBtn').addEventListener('click', () => {
       document.getElementById('navLinks').classList.toggle('active');
     });
@@ -1011,6 +1282,11 @@
         document.getElementById('menuDropdown').classList.toggle('open');
       }
     });
+
+    // Initialize
+    saveCart(getCart());
+    renderProfile();
+    renderProducts();
   </script>
 </body>
 </html>

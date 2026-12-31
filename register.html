@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixel Hub - Sign In &amp; Sign Up</title>
+  <title>Pixel Hub - Register & Sign In</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -14,7 +14,7 @@
       --gold-bright: #f5d061;
       --bg-dark: #08080a;
       --bg-surface: #111216;
-      --bg-card: rgba(20, 22, 28, 0.88);
+      --bg-card: rgba(18, 20, 26, 0.9);
       --border-subtle: rgba(255, 255, 255, 0.1);
       --border-gold: rgba(212, 175, 55, 0.35);
       --text-main: #f5f5f7;
@@ -383,29 +383,28 @@
       cursor: pointer;
     }
 
-    /* --- REGISTRATION SECTION --- */
-    .registration {
+    /* --- AUTH SECTION --- */
+    .auth-section {
       position: relative;
-      width: 100%;
-      min-height: calc(100vh - 70px);
+      background-image: url('./cyberpunk-2077-v-4k-ef-1920x1080.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 88vh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 60px 20px;
-      background-image: url("./v-against-the-robot-cyberpunk-2077-game-5o-1920x1080.jpg");
-      background-size: cover;
-      background-position: center;
     }
 
-    .registration::before {
+    .auth-section::before {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        135deg,
-        rgba(8, 8, 10, 0.82) 0%,
-        rgba(8, 8, 10, 0.62) 50%,
-        rgba(8, 8, 10, 0.9) 100%
+        180deg,
+        rgba(8, 8, 10, 0.78) 0%,
+        rgba(8, 8, 10, 0.68) 55%,
+        var(--bg-dark) 100%
       );
       z-index: 0;
     }
@@ -413,173 +412,118 @@
     .auth-card {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 500px;
       background: var(--bg-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
-      padding: 36px 34px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.12);
-      animation: fadeUp 0.6s ease both;
+      padding: 36px 38px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.12);
+    }
+
+    .auth-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .auth-card h1 {
+      font-size: 1.75rem;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 22px;
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
       border-radius: 10px;
-      padding: 4px;
       margin-bottom: 24px;
+      border: 1px solid var(--border-subtle);
     }
 
-    .auth-tab {
-      background: transparent;
+    .tab-btn {
+      background: none;
       border: none;
       color: var(--text-muted);
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 10px;
+      padding: 10px 12px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
 
-    .auth-tab.active {
+    .tab-btn.active {
       background: linear-gradient(135deg, var(--gold), var(--gold-bright));
       color: #0b0b0b;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
-    }
-
-    .auth-header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .auth-header h2 {
-      color: var(--gold-bright);
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-    }
-
-    .auth-header p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .selected-plan-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      font-size: 0.82rem;
-      margin-bottom: 18px;
-    }
-
-    .selected-plan-banner.show {
-      display: flex;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
     }
 
     .form-group {
       margin-bottom: 16px;
     }
 
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
     .form-group label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #e4e6ec;
+      font-size: 0.82rem;
+      color: var(--text-muted);
       margin-bottom: 6px;
+      font-weight: 600;
     }
 
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-wrap i.left-icon {
-      position: absolute;
-      left: 14px;
-      color: var(--gold);
-      font-size: 0.88rem;
-      pointer-events: none;
-    }
-
-    .input-wrap input,
-    .input-wrap select {
+    .form-control {
       width: 100%;
-      padding: 11px 14px 11px 38px;
+      padding: 12px 14px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(10, 11, 14, 0.85);
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .input-wrap select option {
-      background: #16181f;
-      color: #fff;
-    }
-
-    .input-wrap input:focus,
-    .input-wrap select:focus {
+    .form-control:focus {
       border-color: var(--gold);
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
     }
 
-    .toggle-pass {
-      position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.9rem;
+    .form-control option {
+      background: #16181f;
+      color: #fff;
     }
 
-    .toggle-pass:hover {
-      color: var(--gold);
-    }
-
-    .error-msg {
-      color: #ff6b6b;
+    .plan-perk {
       font-size: 0.78rem;
-      margin-top: 5px;
-      display: none;
+      color: var(--gold-bright);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-submit {
       width: 100%;
-      padding: 13px;
-      margin-top: 6px;
+      margin-top: 10px;
+      padding: 13px 24px;
       border: none;
       border-radius: 8px;
       background: linear-gradient(135deg, var(--gold), var(--gold-bright));
       color: #0b0b0b;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      font-weight: 900;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       cursor: pointer;
@@ -592,26 +536,21 @@
       box-shadow: 0 12px 30px rgba(212, 175, 55, 0.55);
     }
 
-    .auth-footer-note {
+    .auth-note {
       text-align: center;
-      margin-top: 18px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
+      margin-top: 18px;
     }
 
-    .auth-footer-note a {
+    .auth-note a {
       color: var(--gold);
       text-decoration: none;
       font-weight: 600;
-      cursor: pointer;
     }
 
-    .auth-form {
-      display: none;
-    }
-
-    .auth-form.active {
-      display: block;
+    .auth-note a:hover {
+      text-decoration: underline;
     }
 
     /* --- FOOTER --- */
@@ -732,17 +671,6 @@
       color: var(--gold);
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     /* --- RESPONSIVE --- */
     @media (max-width: 900px) {
       .hamburger {
@@ -806,23 +734,20 @@
     }
 
     @media (max-width: 600px) {
-      .profile-name {
-        display: none;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .form-grid,
-      .footer-columns {
-        grid-template-columns: 1fr;
-      }
-
       .auth-card {
-        padding: 28px 20px;
+        padding: 28px 22px;
       }
 
       .search-box {
         width: 120px;
+      }
+
+      .profile-name {
+        display: none;
+      }
+
+      .footer-columns {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -877,7 +802,7 @@
         </div>
       </li>
       <li><a href="./contact.html">Contact Us</a></li>
-      <li><a href="./register.html" class="active highlight">Sign In</a></li>
+      <li><a href="./register.html" class="highlight active">Sign In</a></li>
     </ul>
 
     <div class="search-cart-container">
@@ -896,13 +821,10 @@
         </button>
 
         <div class="profile-dropdown" id="profileDropdown">
-          <!-- Shown when signed OUT -->
           <div id="loggedOutMenu">
             <a href="./register.html?mode=signin"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
             <a href="./register.html"><i class="fa-solid fa-user-plus"></i> Create Account</a>
           </div>
-
-          <!-- Shown when signed IN -->
           <div id="loggedInMenu" style="display: none;">
             <div class="profile-info">
               <strong id="dropdownUserName">Gamer</strong>
@@ -919,130 +841,68 @@
     </div>
   </nav>
 
-  <!-- REGISTRATION / SIGN IN -->
-  <section class="registration">
+  <!-- AUTH SECTION -->
+  <section class="auth-section">
     <div class="auth-card">
+      <span class="auth-eyebrow">Pixel Hub Account</span>
+      <h1 id="authHeading">Create Account</h1>
+
       <div class="auth-tabs">
-        <button class="auth-tab active" data-tab="signup" id="tabSignup">Sign Up</button>
-        <button class="auth-tab" data-tab="signin" id="tabSignin">Sign In</button>
+        <button type="button" class="tab-btn active" id="registerTab">Register</button>
+        <button type="button" class="tab-btn" id="signinTab">Sign In</button>
       </div>
 
-      <div class="auth-header">
-        <h2 id="authTitle">CREATE ACCOUNT</h2>
-        <p id="authSubtitle">Join Pixel Hub for instant drops and member perks.</p>
-      </div>
+      <!-- REGISTER FORM -->
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regName">Full Name / Gamertag</label>
+          <input type="text" id="regName" class="form-control" placeholder="e.g. Alex Mercer" required>
+        </div>
 
-      <div class="selected-plan-banner" id="planBanner">
-        <span><i class="fa-solid fa-crown"></i> Selected: <strong id="planBannerName">Platinum Package</strong></span>
-        <a href="./index.html#packages" style="color:#fff;font-size:0.78rem;text-decoration:underline;">Change</a>
-      </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="player@example.com" required>
+        </div>
 
-      <!-- SIGN UP FORM -->
-      <form class="auth-form active" id="signupForm">
-        <div class="form-grid">
-          <div class="form-group full">
-            <label for="name">Full Name</label>
-            <div class="input-wrap">
-              <i class="fa-solid fa-user left-icon"></i>
-              <input type="text" id="name" name="name" placeholder="Enter your name" required>
-            </div>
-          </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Create a password" minlength="6" required>
+        </div>
 
-          <div class="form-group">
-            <label for="mobile">Mobile Number</label>
-            <div class="input-wrap">
-              <i class="fa-solid fa-phone left-icon"></i>
-              <input type="tel" id="mobile" name="mobile" placeholder="+60 12-345 6789" required>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="dob">Date of Birth</label>
-            <div class="input-wrap">
-              <i class="fa-solid fa-calendar left-icon"></i>
-              <input type="date" id="dob" name="dob" required>
-            </div>
-          </div>
-
-          <div class="form-group full">
-            <label for="email">Email Address</label>
-            <div class="input-wrap">
-              <i class="fa-solid fa-envelope left-icon"></i>
-              <input type="email" id="email" name="email" placeholder="you@example.com" required>
-            </div>
-          </div>
-
-          <div class="form-group full">
-            <label for="planSelect">Membership Package (Optional)</label>
-            <div class="input-wrap">
-              <i class="fa-solid fa-gem left-icon"></i>
-              <select id="planSelect" name="plan">
-                <option value="free">Free Account ($0 / month)</option>
-                <option value="gold">Gold Package ($19 / month)</option>
-                <option value="platinum">Platinum Package ($39 / month)</option>
-                <option value="diamond">Diamond Package ($69 / month)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <div class="input-wrap">
-              <i class="fa-solid fa-lock left-icon"></i>
-              <input type="password" id="password" name="password" placeholder="Min. 6 chars" minlength="6" required>
-              <button type="button" class="toggle-pass" data-target="password" aria-label="Show password">
-                <i class="fa-regular fa-eye"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="confirmPassword">Confirm Password</label>
-            <div class="input-wrap">
-              <i class="fa-solid fa-lock left-icon"></i>
-              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
-              <button type="button" class="toggle-pass" data-target="confirmPassword" aria-label="Show password">
-                <i class="fa-regular fa-eye"></i>
-              </button>
-            </div>
-            <p class="error-msg" id="passError">Passwords do not match.</p>
-          </div>
+        <div class="form-group">
+          <label for="regPlan">Membership Package</label>
+          <select id="regPlan" class="form-control">
+            <option value="Free Account">Free Account (No discount)</option>
+            <option value="Gold Package">Gold Package (5% Off Checkout)</option>
+            <option value="Platinum Package">Platinum Package (15% Off Checkout)</option>
+            <option value="Diamond Package">Diamond Package (25% Off Checkout)</option>
+          </select>
+          <span class="plan-perk" id="planPerk">
+            <i class="fa-solid fa-crown"></i> Select a package to unlock automatic checkout discounts.
+          </span>
         </div>
 
         <button type="submit" class="btn-submit">Create Account</button>
-
-        <p class="auth-footer-note">
-          Already have an account? <a id="switchToSignin">Sign In</a>
-        </p>
       </form>
 
       <!-- SIGN IN FORM -->
-      <form class="auth-form" id="signinForm">
+      <form id="signinForm" style="display: none;">
         <div class="form-group">
-          <label for="loginEmail">Email Address</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-envelope left-icon"></i>
-            <input type="email" id="loginEmail" placeholder="you@example.com" required>
-          </div>
+          <label for="signinEmail">Email Address</label>
+          <input type="email" id="signinEmail" class="form-control" placeholder="player@example.com" required>
         </div>
 
         <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-lock left-icon"></i>
-            <input type="password" id="loginPassword" placeholder="Enter your password" required>
-            <button type="button" class="toggle-pass" data-target="loginPassword" aria-label="Show password">
-              <i class="fa-regular fa-eye"></i>
-            </button>
-          </div>
+          <label for="signinPassword">Password</label>
+          <input type="password" id="signinPassword" class="form-control" placeholder="Enter your password" required>
         </div>
 
         <button type="submit" class="btn-submit">Sign In</button>
-
-        <p class="auth-footer-note">
-          New to Pixel Hub? <a id="switchToSignup">Create an Account</a>
-        </p>
       </form>
+
+      <p class="auth-note">
+        Ready to shop? <a href="./product.html?cat=all">Browse Catalog</a> or <a href="./checkout.html">View Cart</a>
+      </p>
     </div>
   </section>
 
@@ -1092,25 +952,21 @@
   <!-- TOAST -->
   <div class="toast" id="toast">
     <i class="fa-solid fa-circle-check"></i>
-    <span id="toastText">Success!</span>
+    <span id="toastText">Account saved!</span>
   </div>
 
   <script>
     const cartBadge = document.getElementById('cartBadge');
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
-    const navSearch = document.getElementById('navSearch');
 
-    const tabSignup = document.getElementById('tabSignup');
-    const tabSignin = document.getElementById('tabSignin');
-    const signupForm = document.getElementById('signupForm');
+    const registerTab = document.getElementById('registerTab');
+    const signinTab = document.getElementById('signinTab');
+    const registerForm = document.getElementById('registerForm');
     const signinForm = document.getElementById('signinForm');
-    const authTitle = document.getElementById('authTitle');
-    const authSubtitle = document.getElementById('authSubtitle');
-    const planSelect = document.getElementById('planSelect');
-    const planBanner = document.getElementById('planBanner');
-    const planBannerName = document.getElementById('planBannerName');
-    const passError = document.getElementById('passError');
+    const authHeading = document.getElementById('authHeading');
+    const regPlan = document.getElementById('regPlan');
+    const planPerk = document.getElementById('planPerk');
 
     const profileWrapper = document.getElementById('profileWrapper');
     const profileBtn = document.getElementById('profileBtn');
@@ -1121,23 +977,100 @@
     const dropdownUserPlan = document.getElementById('dropdownUserPlan');
     const logoutBtn = document.getElementById('logoutBtn');
 
-    const planLabels = {
-      gold: 'Gold Package ($19/mo)',
-      platinum: 'Platinum Package ($39/mo)',
-      diamond: 'Diamond Package ($69/mo)'
-    };
-
-    // Sync cart badge across pages
-    const cartCount = parseInt(localStorage.getItem('pixelhub_cart_count') || '0', 10);
-    cartBadge.textContent = cartCount;
-
     let toastTimer;
     function showToast(msg) {
       toastText.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
+
+    // Sync cart badge from real cart array
+    function syncCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('pixelhub_cart') || '[]');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartBadge.textContent = totalQty;
+    }
+
+    // Switch between Register & Sign In tabs
+    function setMode(mode) {
+      if (mode === 'signin') {
+        signinTab.classList.add('active');
+        registerTab.classList.remove('active');
+        signinForm.style.display = 'block';
+        registerForm.style.display = 'none';
+        authHeading.textContent = 'Welcome Back';
+      } else {
+        registerTab.classList.add('active');
+        signinTab.classList.remove('active');
+        registerForm.style.display = 'block';
+        signinForm.style.display = 'none';
+        authHeading.textContent = 'Create Account';
+      }
+    }
+
+    registerTab.addEventListener('click', () => setMode('register'));
+    signinTab.addEventListener('click', () => setMode('signin'));
+
+    // Pre-fill mode and package from URL (?mode=signin&plan=platinum)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'signin') {
+      setMode('signin');
+    }
+
+    const planParam = (params.get('plan') || '').toLowerCase();
+    if (planParam === 'gold') regPlan.value = 'Gold Package';
+    if (planParam === 'platinum') regPlan.value = 'Platinum Package';
+    if (planParam === 'diamond') regPlan.value = 'Diamond Package';
+
+    function updatePlanPerk() {
+      const val = regPlan.value;
+      if (val.includes('Diamond')) {
+        planPerk.innerHTML = '<i class="fa-solid fa-crown"></i> Diamond unlocks 25% off at checkout!';
+      } else if (val.includes('Platinum')) {
+        planPerk.innerHTML = '<i class="fa-solid fa-crown"></i> Platinum unlocks 15% off at checkout!';
+      } else if (val.includes('Gold')) {
+        planPerk.innerHTML = '<i class="fa-solid fa-crown"></i> Gold unlocks 5% off at checkout!';
+      } else {
+        planPerk.innerHTML = '<i class="fa-solid fa-crown"></i> Select a package to unlock automatic checkout discounts.';
+      }
+    }
+
+    regPlan.addEventListener('change', updatePlanPerk);
+    updatePlanPerk();
+
+    // Register form submit -> save to localStorage & redirect to checkout/home
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = {
+        name: document.getElementById('regName').value.trim(),
+        email: document.getElementById('regEmail').value.trim(),
+        plan: regPlan.value
+      };
+      localStorage.setItem('pixelhub_user', JSON.stringify(user));
+      renderProfile();
+      showToast(`Welcome, ${user.name}! ${user.plan} activated.`);
+      setTimeout(() => {
+        window.location.href = './checkout.html';
+      }, 1100);
+    });
+
+    // Sign in form submit (demo login)
+    signinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signinEmail').value.trim();
+      const saved = JSON.parse(localStorage.getItem('pixelhub_user') || 'null');
+      const user = saved && saved.email === email
+        ? saved
+        : { name: email.split('@')[0], email, plan: saved?.plan || 'Free Account' };
+
+      localStorage.setItem('pixelhub_user', JSON.stringify(user));
+      renderProfile();
+      showToast(`Signed in as ${user.name}!`);
+      setTimeout(() => {
+        window.location.href = './index.html';
+      }, 900);
+    });
 
     // Profile dropdown sync
     function renderProfile() {
@@ -1175,102 +1108,10 @@
       showToast('Signed out successfully.');
     });
 
-    renderProfile();
-
-    // Switch between Sign Up and Sign In tabs
-    function switchTab(mode) {
-      const isSignup = mode === 'signup';
-      tabSignup.classList.toggle('active', isSignup);
-      tabSignin.classList.toggle('active', !isSignup);
-      signupForm.classList.toggle('active', isSignup);
-      signinForm.classList.toggle('active', !isSignup);
-      authTitle.textContent = isSignup ? 'CREATE ACCOUNT' : 'WELCOME BACK';
-      authSubtitle.textContent = isSignup
-        ? 'Join Pixel Hub for instant drops and member perks.'
-        : 'Sign in to access your library and orders.';
-      updatePlanBanner();
-    }
-
-    function updatePlanBanner() {
-      const val = planSelect.value;
-      const isSignup = tabSignup.classList.contains('active');
-      if (isSignup && planLabels[val]) {
-        planBannerName.textContent = planLabels[val];
-        planBanner.classList.add('show');
-      } else {
-        planBanner.classList.remove('show');
-      }
-    }
-
-    tabSignup.addEventListener('click', () => switchTab('signup'));
-    tabSignin.addEventListener('click', () => switchTab('signin'));
-    document.getElementById('switchToSignin').addEventListener('click', () => switchTab('signin'));
-    document.getElementById('switchToSignup').addEventListener('click', () => switchTab('signup'));
-    planSelect.addEventListener('change', updatePlanBanner);
-
-    // Read ?plan= or ?mode= from URL
-    const params = new URLSearchParams(window.location.search);
-    const urlPlan = params.get('plan');
-    const urlMode = params.get('mode');
-    if (urlPlan && planLabels[urlPlan]) {
-      planSelect.value = urlPlan;
-      updatePlanBanner();
-    }
-    if (urlMode === 'signin') {
-      switchTab('signin');
-    }
-
-    // Password visibility toggles
-    document.querySelectorAll('.toggle-pass').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const input = document.getElementById(btn.dataset.target);
-        const icon = btn.querySelector('i');
-        const showing = input.type === 'text';
-        input.type = showing ? 'password' : 'text';
-        icon.classList.toggle('fa-eye', showing);
-        icon.classList.toggle('fa-eye-slash', !showing);
-      });
-    });
-
-    // Sign Up submission + password check
-    signupForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pw = document.getElementById('password').value;
-      const cpw = document.getElementById('confirmPassword').value;
-      if (pw !== cpw) {
-        passError.style.display = 'block';
-        return;
-      }
-      passError.style.display = 'none';
-      const userName = document.getElementById('name').value.trim();
-      const chosenPlan = planLabels[planSelect.value] || 'Free Account';
-      localStorage.setItem('pixelhub_user', JSON.stringify({ name: userName, plan: chosenPlan }));
-      renderProfile();
-      showToast(`Welcome, ${userName}! Registered (${chosenPlan}).`);
-      signupForm.reset();
-      updatePlanBanner();
-    });
-
-    // Sign In submission
-    signinForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const loginEmail = document.getElementById('loginEmail').value.trim();
-      const existing = localStorage.getItem('pixelhub_user');
-      if (!existing) {
-        const fallbackName = loginEmail.split('@')[0];
-        localStorage.setItem('pixelhub_user', JSON.stringify({ name: fallbackName, plan: 'Free Account' }));
-      }
-      renderProfile();
-      showToast('Signed in successfully! Redirecting...');
-      setTimeout(() => {
-        window.location.href = './index.html';
-      }, 1200);
-    });
-
     // Navbar search -> product.html
-    navSearch.addEventListener('keydown', (e) => {
+    document.getElementById('navSearch').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        const q = navSearch.value.trim();
+        const q = e.target.value.trim();
         window.location.href = q
           ? `./product.html?q=${encodeURIComponent(q)}`
           : './product.html';
@@ -1288,6 +1129,9 @@
         document.getElementById('menuDropdown').classList.toggle('open');
       }
     });
+
+    syncCartBadge();
+    renderProfile();
   </script>
 </body>
 </html>

@@ -2,427 +2,1513 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Pixel Hub - Contact Us</title>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Hub - Contact & Support Hub</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-bright: #f5d061;
+      --bg-dark: #07080b;
+      --bg-surface: #0f1116;
+      --bg-card: rgba(18, 20, 27, 0.86);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.38);
+      --text-main: #f5f5f7;
+      --text-muted: #9da3b0;
+      --radius: 16px;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      background-color: #0b0b0b;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
+    html {
+      scroll-behavior: smooth;
     }
 
-    
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.09), transparent 32%),
+        radial-gradient(circle at 88% 42%, rgba(245, 208, 97, 0.06), transparent 30%);
+      color: var(--text-main);
+      font-family: 'Inter', Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* --- NAVBAR --- */
     .custom-navbar {
-      background-color: #1e1e1e;
-      padding: 15px 30px;
+      background-color: rgba(10, 11, 15, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 14px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: relative;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
 
     .navbar-brand {
-      color: #D4AF37;
+      color: var(--gold);
       font-family: 'Orbitron', sans-serif;
-      font-size: 30px;
-      font-weight: bold;
+      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+      font-weight: 900;
       text-decoration: none;
+      letter-spacing: 2px;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.03);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       list-style: none;
-      gap: 30px;
+      gap: 28px;
     }
 
     .nav-links li {
       position: relative;
     }
 
-    .nav-links a {
-      color: #ffffff;
+    .nav-links > li > a {
+      color: var(--text-main);
       font-family: 'Orbitron', sans-serif;
-      font-weight: bold;
+      font-weight: 700;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 0.88rem;
+      letter-spacing: 0.6px;
+      padding: 8px 0;
+      position: relative;
+      transition: color 0.25s ease;
     }
 
-    .nav-links a.active, .nav-links a.highlight {
-      color: #D4AF37;
-    }
-
-    
-    .dropdown-menu {
-      display: none;
+    .nav-links > li > a::after {
+      content: "";
       position: absolute;
-      top: 100%;
-      left: -150px;
-      width: 900px;
-      background-color: rgba(20, 20, 20, 0.98);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 25px;
-      font-family: 'Orbitron', sans-serif;
-      z-index: 1000;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      transition: width 0.25s ease;
     }
 
-    .nav-links li:hover .dropdown-menu {
+    .nav-links > li > a:hover,
+    .nav-links > li > a.active,
+    .nav-links > li > a.highlight {
+      color: var(--gold);
+    }
+
+    .nav-links > li > a:hover::after,
+    .nav-links > li > a.active::after {
+      width: 100%;
+    }
+
+    /* --- MEGA DROPDOWN --- */
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      width: min(920px, 90vw);
+      background-color: rgba(16, 17, 22, 0.98);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      z-index: 1001;
+    }
+
+    .dropdown-menu::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -18px;
+      height: 18px;
+    }
+
+    .has-dropdown:hover .dropdown-menu,
+    .has-dropdown.open .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .menu-col-items {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
     }
 
-    .menu-col-title {
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: bold;
+    .menu-col-title a {
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
       margin-bottom: 12px;
+      transition: color 0.2s ease;
     }
 
-    .menu-col-items small {
+    .menu-col-title a:hover {
+      color: var(--gold);
+    }
+
+    .menu-col-items > a:not(.menu-col-title a) {
       display: block;
-      color: #b0b0b0;
-      font-size: 0.8rem;
-      margin-bottom: 6px;
-      cursor: pointer;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .menu-col-items small.text-gold {
-      color: #D4AF37;
+    .menu-col-items > a:not(.menu-col-title a):hover {
+      color: #fff;
+      transform: translateX(4px);
     }
 
+    .menu-col-items > a.text-gold {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* --- SEARCH, CART & PROFILE --- */
     .search-cart-container {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     .search-box {
-      padding: 6px 15px;
-      border-radius: 20px;
-      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #fff;
       outline: none;
-      width: 180px;
+      width: 175px;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .search-box:focus {
+      width: 215px;
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
     }
 
     .cart-icon {
-      color: #D4AF37;
-      font-size: 20px;
+      position: relative;
+      color: var(--gold);
+      font-size: 1.25rem;
       text-decoration: none;
+      transition: transform 0.25s ease;
     }
 
-    
-    .contact-hero-1 {
-      background-image: url('./bg1.jpg');
-      background-size: cover;
-      background-position: center;
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 60px 20px;
-      text-align: center;
+    .cart-icon:hover {
+      transform: scale(1.12);
     }
 
-    .contact-title-group {
-      margin-bottom: 50px;
-      font-family: 'Orbitron', sans-serif;
-    }
-
-    .contact-subtitle {
-      color: #D4AF37;
-      font-size: 0.95rem;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-
-    .contact-main-heading {
-      font-size: 2.5rem;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .contact-cards-container {
-      display: flex;
-      gap: 25px;
-      justify-content: center;
-      width: 100%;
-      max-width: 1100px;
-    }
-
-    .contact-card {
-      background-color: rgba(30, 35, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 40px 20px;
-      width: 230px;
-      text-align: center;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
-    }
-
-    .contact-card-header {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 1.5px;
-      margin-bottom: 15px;
-    }
-
-    .contact-card-divider {
-      width: 70%;
-      height: 1px;
-      background-color: #D4AF37;
-      margin: 0 auto 20px auto;
-      border: none;
-    }
-
-    .contact-card-value {
-      font-size: 0.85rem;
-      color: #cccccc;
-      word-break: break-all;
-    }
-
-    
-    .contact-hero-2 {
-      background-image: url('./bg2.jpg');
-      background-size: cover;
-      background-position: center;
-      min-height: 75vh;
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #000;
+      font-size: 0.68rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 0 4px;
+    }
+
+    .profile-wrapper {
       position: relative;
     }
 
-    .banner-overlay-card {
-      background-color: rgba(20, 20, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 45px 60px;
-      width: 600px;
-      text-align: center;
+    .profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid transparent;
+      color: var(--gold);
       font-family: 'Orbitron', sans-serif;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
     }
 
-    .banner-title {
-      font-size: 2.5rem;
+    .profile-btn i {
+      font-size: 1.35rem;
+    }
+
+    .profile-btn:hover {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .profile-name {
+      color: var(--text-main);
+      max-width: 90px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-name:empty {
+      display: none;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      min-width: 210px;
+      background: rgba(16, 17, 22, 0.98);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+      z-index: 1005;
+    }
+
+    .profile-wrapper.open .profile-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .profile-info {
+      padding: 8px 10px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .profile-info strong {
+      display: block;
+      color: var(--gold-bright);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+    }
+
+    .profile-info small {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .profile-dropdown a,
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.84rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .profile-dropdown a:hover,
+    .logout-btn:hover {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+    }
+
+    .logout-btn {
+      color: #ff7b7b;
+      margin-top: 4px;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 107, 107, 0.14);
+      color: #ff9a9a;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* --- HERO HEADER --- */
+    .contact-hero-1 {
+      position: relative;
+      background-image: url('./bg1.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 90px 20px 75px;
+      text-align: center;
+    }
+
+    .contact-hero-1::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 8, 11, 0.76) 0%,
+        rgba(7, 8, 11, 0.68) 55%,
+        var(--bg-dark) 100%
+      );
+      z-index: 0;
+    }
+
+    .contact-hero-1 > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(92, 230, 160, 0.12);
+      border: 1px solid rgba(92, 230, 160, 0.4);
+      color: #6df0b0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #5ce6a0;
+      box-shadow: 0 0 10px #5ce6a0;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .contact-main-heading {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
       font-weight: 900;
-      letter-spacing: 4px;
-      color: #ffffff;
+      color: #fff;
       margin-bottom: 12px;
     }
 
-    .banner-subtitle {
+    .contact-main-heading span {
+      color: var(--gold);
+    }
+
+    .contact-hero-sub {
+      color: #cfd3dd;
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    /* Quick stats strip */
+    .quick-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .stat-chip {
+      background: rgba(18, 20, 27, 0.85);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-chip strong {
+      color: #fff;
+    }
+
+    .stat-chip i {
+      color: var(--gold);
+    }
+
+    /* --- MAIN SPLIT HUB (INFO + MESSAGE FORM) --- */
+    .hub-section {
+      padding: 20px 0 80px;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 34px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+    }
+
+    .glass-panel.accent {
+      border-color: var(--border-gold);
+    }
+
+    .panel-title {
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    /* Contact Info Cards Stack */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .info-item:hover {
+      transform: translateX(5px);
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.07);
+    }
+
+    .info-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .info-item small {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .info-item span {
+      font-size: 0.94rem;
+      color: #fff;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .hours-box {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
       font-size: 0.85rem;
-      color: #d1d1d1;
+      color: #d6d8e0;
+    }
+
+    .hours-box strong {
+      color: var(--gold-bright);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Message Form */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 10, 14, 0.88);
+      color: #fff;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
+    }
+
+    .form-control option {
+      background: #14161e;
+      color: #fff;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #0b0b0b;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.55);
+    }
+
+    /* --- STAR RATING SECTION --- */
+    .rating-section {
+      padding: 75px 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .rating-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .rating-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .rating-box h3 {
+      font-size: 0.92rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 8px;
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .stars i {
+      color: #363945;
+      cursor: pointer;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .stars i:hover {
+      transform: scale(1.2);
+    }
+
+    .stars i.filled,
+    .stars i.hovered {
+      color: var(--gold-bright);
+      text-shadow: 0 0 14px rgba(245, 208, 97, 0.55);
+    }
+
+    .rating-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .score-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .big-score {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .score-stars {
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .score-bars {
+      margin-top: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      border-radius: 999px;
+    }
+
+    /* --- FAQ ACCORDION --- */
+    .faq-section {
+      padding: 80px 0;
+    }
+
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--border-gold);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      gap: 16px;
+    }
+
+    .faq-question i {
+      color: var(--gold);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-answer p {
+      padding: 0 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* --- BANNER SECTION 2 --- */
+    .contact-hero-2 {
+      position: relative;
+      background-image: url('./bg2.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .contact-hero-2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 8, 11, 0.58);
+      z-index: 0;
+    }
+
+    .banner-overlay-card {
+      position: relative;
+      z-index: 1;
+      background-color: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 46px 52px;
+      max-width: 660px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .banner-title {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .banner-subtitle {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      color: #e0e2e8;
       letter-spacing: 1px;
       margin-bottom: 10px;
     }
 
     .banner-desc {
-      font-size: 0.75rem;
-      color: #D4AF37;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      margin-bottom: 24px;
     }
 
-    
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--gold);
+      color: #0b0b0b;
+      transform: translateY(-2px);
+    }
+
+    /* --- FOOTER --- */
     .footer-section {
-      background-color: #16181a;
+      background-color: var(--bg-surface);
       color: #e0e0e0;
-      padding-top: 50px;
-    }
-
-    .footer-container {
-      width: 85%;
-      margin: 0 auto;
+      padding-top: 60px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .footer-heading {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.25rem;
-      color: #ffffff;
-      font-weight: bold;
-      margin-bottom: 20px;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 18px;
     }
 
     .footer-hr {
       border: 0;
-      border-top: 1px solid #444;
-      margin-bottom: 35px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 36px;
     }
 
     .footer-columns {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-bottom: 45px;
     }
 
-    .footer-col {
-      width: 22%;
-    }
-
-    .footer-col p {
+    .footer-col p,
+    .footer-col a {
+      display: block;
       margin-bottom: 10px;
-      color: #b0b0b0;
-      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-col a:hover,
+    .footer-col p:not(.title):hover {
+      color: var(--gold);
+      transform: translateX(3px);
       cursor: pointer;
     }
 
     .footer-col p.title {
-      font-weight: bold;
-      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      cursor: default;
     }
 
     .footer-bottom-bar {
-      background-color: #1e2226;
-      padding: 20px 7.5%;
+      background-color: #090a0d;
+      padding: 20px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
     .footer-brand {
       font-family: 'Orbitron', sans-serif;
-      color: #D4AF37;
-      font-weight: bold;
-      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 1.5px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 20px;
     }
 
     .social-icons i {
-      color: #ffffff;
-      font-size: 1.2rem;
-      margin-left: 25px;
+      color: #fff;
+      font-size: 1.15rem;
       cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .social-icons i:hover {
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* --- TOAST --- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #16181f;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast i {
+      color: var(--gold);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 960px) {
+      .hub-grid,
+      .rating-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgba(12, 13, 16, 0.98);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 6%;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+        border-bottom: 1px solid var(--border-gold);
+      }
+
+      .nav-links.active {
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 16px 6%;
+      }
+
+      .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-links > li > a {
+        display: block;
+        padding: 14px 0;
+      }
+
+      .dropdown-menu {
+        position: static;
+        transform: none;
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        box-shadow: none;
+        border: none;
+        background: rgba(255, 255, 255, 0.03);
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        margin-bottom: 12px;
+      }
+
+      .has-dropdown.open .dropdown-menu {
+        display: grid;
+      }
+
+      .footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row,
+      .rating-grid,
+      .footer-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-panel,
+      .banner-overlay-card {
+        padding: 26px 20px;
+      }
+
+      .search-box {
+        width: 120px;
+      }
+
+      .profile-name {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
 
-  
+  <!-- NAVBAR -->
   <nav class="custom-navbar">
     <a class="navbar-brand" href="./index.html">PIXEL HUB</a>
-    <ul class="nav-links">
-      <li><a href="./index.html" class="active">Home</a></li>
-      <li>
-        <a href="#">Menu <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="./index.html">Home</a></li>
+      <li class="has-dropdown" id="menuDropdown">
+        <a href="./product.html?cat=all" id="menuToggle">Menu <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
         <div class="dropdown-menu">
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">Play Station</a></div>
-            <small>Play Station 4 Games</small>
-            <small>Play Station 5 Games</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=playstation">PlayStation</a></div>
+            <a href="./product.html?cat=playstation&amp;q=ps4">PlayStation 4 Games</a>
+            <a href="./product.html?cat=playstation&amp;q=ps5">PlayStation 5 Games</a>
+            <a href="./product.html?cat=playstation" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">Gaming Accessories</a></div>
-            <small>Consoles</small>
-            <small>Controllers</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=accessories">Gaming Accessories</a></div>
+            <a href="./product.html?cat=accessories&amp;q=console">Consoles</a>
+            <a href="./product.html?cat=accessories&amp;q=controller">Controllers</a>
+            <a href="./product.html?cat=accessories" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">NINTENDO</a></div>
-            <small>Switch Console</small>
-            <small>Switch Games</small>
-            <small>AMIIBO</small>
+            <div class="menu-col-title"><a href="./product.html?cat=nintendo">NINTENDO</a></div>
+            <a href="./product.html?cat=nintendo&amp;q=switch">Switch Console</a>
+            <a href="./product.html?cat=nintendo&amp;q=switch">Switch Games</a>
+            <a href="./product.html?cat=nintendo&amp;q=amiibo">AMIIBO</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">Gaming Peripherals</a></div>
-            <small>Controllers</small>
-            <small>Gaming Chair</small>
-            <small>Headset & Graphic Card</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=peripherals">Gaming Peripherals</a></div>
+            <a href="./product.html?cat=peripherals&amp;q=controller">Controllers</a>
+            <a href="./product.html?cat=peripherals&amp;q=chair">Gaming Chair</a>
+            <a href="./product.html?cat=peripherals&amp;q=headset">Headset &amp; Graphic Card</a>
+            <a href="./product.html?cat=peripherals" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">Package</a></div>
-            <small>Platinum Package</small>
-            <small>Gold Package</small>
-            <small>Diamond Package</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=package">Package</a></div>
+            <a href="./product.html?cat=package&amp;q=platinum">Platinum Package</a>
+            <a href="./product.html?cat=package&amp;q=gold">Gold Package</a>
+            <a href="./product.html?cat=package&amp;q=diamond">Diamond Package</a>
+            <a href="./product.html?cat=package" class="text-gold">More</a>
           </div>
         </div>
       </li>
       <li><a href="./contact.html" class="active">Contact Us</a></li>
       <li><a href="./register.html" class="highlight">Sign In</a></li>
     </ul>
+
     <div class="search-cart-container">
-      <input type="search" placeholder="Search" class="search-box">
-      <a href="./checkout.html" class="cart-icon"><i class="fa-solid fa-cart-shopping"></i></a>
+      <input type="search" id="navSearch" placeholder="Search games..." class="search-box" aria-label="Search games">
+
+      <a href="./checkout.html" class="cart-icon" aria-label="Shopping Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+
+      <!-- Profile Icon / Account Dropdown -->
+      <div class="profile-wrapper" id="profileWrapper">
+        <button type="button" class="profile-btn" id="profileBtn" aria-label="User Profile">
+          <i class="fa-solid fa-circle-user"></i>
+          <span class="profile-name" id="profileName"></span>
+        </button>
+
+        <div class="profile-dropdown" id="profileDropdown">
+          <div id="loggedOutMenu">
+            <a href="./register.html?mode=signin"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+            <a href="./register.html"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+          </div>
+          <div id="loggedInMenu" style="display: none;">
+            <div class="profile-info">
+              <strong id="dropdownUserName">Gamer</strong>
+              <small id="dropdownUserPlan">Free Account</small>
+            </div>
+            <a href="./checkout.html"><i class="fa-solid fa-box"></i> My Cart &amp; Orders</a>
+            <a href="./index.html#packages"><i class="fa-solid fa-crown"></i> Upgrade Package</a>
+            <button type="button" id="logoutBtn" class="logout-btn">
+              <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </nav>
 
-  <!-- Contact Hero Section 1 -->
-  <div class="contact-hero-1">
-    <div class="contact-title-group">
-      <div class="contact-subtitle">CONTACT US</div>
-      <h1 class="contact-main-heading">How Can We Help You</h1>
+  <!-- HERO HEADER -->
+  <header class="contact-hero-1">
+    <span class="status-pill"><span class="status-dot"></span> Support Online</span>
+    <h1 class="contact-main-heading">How Can We <span>Help You?</span></h1>
+    <p class="contact-hero-sub">
+      Need help with a game key, package discount, or hardware order? Reach out to the Pixel Hub team anytime.
+    </p>
+    <div class="quick-stats">
+      <div class="stat-chip"><i class="fa-solid fa-bolt"></i> Avg. reply: <strong>&lt; 15 mins</strong></div>
+      <div class="stat-chip"><i class="fa-solid fa-shield-halved"></i> Verified <strong>Digital Keys</strong></div>
+      <div class="stat-chip"><i class="fa-solid fa-star"></i> Community Rating: <strong>4.9 / 5</strong></div>
     </div>
+  </header>
 
-    <div class="contact-cards-container">
-      <div class="contact-card">
-        <div class="contact-card-header">LOCATION</div>
-        <hr class="contact-card-divider">
-        <div class="contact-card-value">INTI Subang</div>
-      </div>
+  <!-- SPLIT CONTACT HUB -->
+  <section class="hub-section">
+    <div class="container">
+      <div class="hub-grid">
+        <!-- Left: Direct Contact Info -->
+        <div class="glass-panel">
+          <h2 class="panel-title">Direct Channels</h2>
+          <p class="panel-sub">Connect with us through your preferred platform.</p>
 
-      <div class="contact-card">
-        <div class="contact-card-header">PHONE NUMBER</div>
-        <hr class="contact-card-divider">
-        <div class="contact-card-value">+60173931351</div>
-      </div>
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <small>Location</small>
+                <span>INTI Subang, Selangor</span>
+              </div>
+            </div>
 
-      <div class="contact-card">
-        <div class="contact-card-header">EMAIL</div>
-        <hr class="contact-card-divider">
-        <div class="contact-card-value">phyotheingar70@gmail.com</div>
-      </div>
+            <a href="tel:+60173931351" class="info-item">
+              <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <small>Phone Number</small>
+                <span>+60173931351</span>
+              </div>
+            </a>
 
-      <div class="contact-card">
-        <div class="contact-card-header">FACEBOOK</div>
-        <hr class="contact-card-divider">
-        <div class="contact-card-value">https:pixelhub.com</div>
+            <a href="mailto:phyotheingar70@gmail.com" class="info-item">
+              <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <small>Email</small>
+                <span>phyotheingar70@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="https://facebook.com/pixelhub" target="_blank" rel="noopener" class="info-item">
+              <div class="info-icon"><i class="fa-brands fa-facebook-f"></i></div>
+              <div>
+                <small>Facebook</small>
+                <span>facebook.com/pixelhub</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="hours-box">
+            <strong><i class="fa-regular fa-clock"></i> Support Hours</strong>
+            Monday – Sunday: 9:00 AM – 11:00 PM (MYT)
+          </div>
+        </div>
+
+        <!-- Right: Interactive Support Message Form -->
+        <div class="glass-panel accent">
+          <h2 class="panel-title">Send a Message</h2>
+          <p class="panel-sub">Tell us what you need and our team will get right back to you.</p>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Your Name</label>
+                <input type="text" id="contactName" class="form-control" placeholder="e.g. Alex" required>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="player@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactTopic">Topic</label>
+              <select id="contactTopic" class="form-control">
+                <option value="Order Support">Order &amp; Digital Key Support</option>
+                <option value="Package Discount">Membership Package &amp; Discounts</option>
+                <option value="Hardware">Console / Gear Inquiry</option>
+                <option value="Feedback">General Question / Feedback</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" class="form-control" placeholder="Describe how we can help..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  
-  <div class="contact-hero-2">
+  <!-- RATE OUR WEBSITE & SERVICES -->
+  <section class="rating-section" id="rateUs">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Your Feedback Matters</span>
+        <h2>Rate Pixel Hub</h2>
+        <p>Give us stars for our website experience and customer service.</p>
+      </div>
+
+      <div class="rating-layout">
+        <form class="glass-panel accent" id="ratingForm">
+          <div class="rating-grid">
+            <div class="rating-box">
+              <h3>Website Experience</h3>
+              <div class="stars" data-target="website">
+                <i class="fa-solid fa-star" data-value="1"></i>
+                <i class="fa-solid fa-star" data-value="2"></i>
+                <i class="fa-solid fa-star" data-value="3"></i>
+                <i class="fa-solid fa-star" data-value="4"></i>
+                <i class="fa-solid fa-star" data-value="5"></i>
+              </div>
+              <span class="rating-label" id="websiteLabel">Tap a star to rate</span>
+            </div>
+
+            <div class="rating-box">
+              <h3>Customer Service</h3>
+              <div class="stars" data-target="service">
+                <i class="fa-solid fa-star" data-value="1"></i>
+                <i class="fa-solid fa-star" data-value="2"></i>
+                <i class="fa-solid fa-star" data-value="3"></i>
+                <i class="fa-solid fa-star" data-value="4"></i>
+                <i class="fa-solid fa-star" data-value="5"></i>
+              </div>
+              <span class="rating-label" id="serviceLabel">Tap a star to rate</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <textarea id="feedbackText" class="form-control" style="min-height: 92px;" placeholder="Share a quick review (optional)..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <i class="fa-solid fa-star"></i> Submit Rating
+          </button>
+        </form>
+
+        <!-- Community Score Panel -->
+        <div class="glass-panel score-card">
+          <span class="section-eyebrow">Live Score</span>
+          <div class="big-score" id="avgScoreDisplay">4.9</div>
+          <div class="score-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);" id="yourRatingSummary">Based on verified gamer reviews</p>
+
+          <div class="score-bars">
+            <div class="bar-row"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div><span>88%</span></div>
+            <div class="bar-row"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width: 9%;"></div></div><span>9%</span></div>
+            <div class="bar-row"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width: 2%;"></div></div><span>2%</span></div>
+            <div class="bar-row"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width: 1%;"></div></div><span>1%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Quick Answers</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            How do package discounts work at checkout?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer" style="max-height: 160px;">
+            <p>Once you register with or add a package to your cart, checkout automatically deducts <strong>5% (Gold)</strong>, <strong>15% (Platinum)</strong>, or <strong>25% (Diamond)</strong> from your total.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            How fast do I receive my digital game keys?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Digital keys are delivered instantly after order confirmation, so you can redeem and start playing within minutes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            Can I stack promo codes with my package discount?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! Enter promo code <strong>PIXEL10</strong> on the checkout page to get an extra 10% off on top of your membership package.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER SECTION 2 -->
+  <section class="contact-hero-2">
     <div class="banner-overlay-card">
       <h2 class="banner-title">1000+ GAMES</h2>
-      <div class="banner-subtitle">With X-BOX Plays Anywhere</div>
-      <p class="banner-desc">Buy Once. Play across PC, Xbox console & support gaming handhelds.</p>
+      <div class="banner-subtitle">With X-BOX Play Anywhere</div>
+      <p class="banner-desc">Buy once. Play across PC, Xbox console &amp; supported gaming handhelds.</p>
+      <a href="./product.html?cat=all" class="btn-ghost">Browse Catalog <i class="fa-solid fa-arrow-right"></i></a>
     </div>
-  </div>
+  </section>
 
- 
+  <!-- FOOTER -->
   <footer class="footer-section">
-    <div class="footer-container">
+    <div class="container">
       <h3 class="footer-heading">Contact PIXEL HUB Team</h3>
       <hr class="footer-hr">
       <div class="footer-columns">
         <div class="footer-col">
           <p class="title">Home</p>
-          <p>About</p>
-          <p>Contacts</p>
+          <a href="./index.html">Home</a>
+          <a href="./contact.html">Contacts</a>
           <p>Information</p>
         </div>
         <div class="footer-col">
           <p class="title">Services</p>
-          <p>Connection</p>
-          <p>Help</p>
+          <a href="./product.html?cat=all">Game Catalog</a>
+          <a href="#rateUs">Rate Us</a>
         </div>
         <div class="footer-col">
-          <p class="title">Address</p>
-          <p>Email</p>
-          <p>Ph-1739000000</p>
+          <p class="title">Contact</p>
+          <a href="mailto:phyotheingar70@gmail.com">phyotheingar70@gmail.com</a>
+          <a href="tel:+60173931351">+60173931351</a>
         </div>
         <div class="footer-col">
           <p class="title">Company</p>
@@ -437,13 +1523,198 @@
     <div class="footer-bottom-bar">
       <div class="footer-brand">PIXEL HUB</div>
       <div class="social-icons">
-        <i class="fa-brands fa-facebook"></i>
-        <i class="fa-brands fa-facebook-messenger"></i>
-        <i class="fa-brands fa-mendeley"></i>
-        <i class="fa-solid fa-paperclip"></i>
+        <i class="fa-brands fa-facebook" aria-label="Facebook"></i>
+        <i class="fa-brands fa-facebook-messenger" aria-label="Messenger"></i>
+        <i class="fa-brands fa-mendeley" aria-label="Mendeley"></i>
+        <i class="fa-solid fa-paperclip" aria-label="Website"></i>
       </div>
     </div>
   </footer>
 
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">Message sent!</span>
+  </div>
+
+  <script>
+    const cartBadge = document.getElementById('cartBadge');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    // Profile dropdown elements
+    const profileWrapper = document.getElementById('profileWrapper');
+    const profileBtn = document.getElementById('profileBtn');
+    const profileName = document.getElementById('profileName');
+    const loggedOutMenu = document.getElementById('loggedOutMenu');
+    const loggedInMenu = document.getElementById('loggedInMenu');
+    const dropdownUserName = document.getElementById('dropdownUserName');
+    const dropdownUserPlan = document.getElementById('dropdownUserPlan');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    let toastTimer;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Contact message form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const topic = document.getElementById('contactTopic').value;
+      showToast(`Thanks, ${name}! Your "${topic}" message was sent.`);
+      e.target.reset();
+    });
+
+    // Star ratings
+    const LABELS = ['', 'Poor (1/5)', 'Fair (2/5)', 'Good (3/5)', 'Great (4/5)', 'Awesome! (5/5)'];
+    const savedRatings = JSON.parse(localStorage.getItem('pixelhub_ratings') || '{"website":0,"service":0}');
+    const ratings = { website: savedRatings.website || 0, service: savedRatings.service || 0 };
+    const yourRatingSummary = document.getElementById('yourRatingSummary');
+
+    function paintStars(group, value, className) {
+      group.querySelectorAll('i').forEach((star) => {
+        star.classList.toggle(className, Number(star.dataset.value) <= value);
+      });
+    }
+
+    function updateSummaryText() {
+      if (ratings.website > 0 || ratings.service > 0) {
+        yourRatingSummary.textContent = `Your rating: Website ${ratings.website || '-'}/5 · Service ${ratings.service || '-'}/5`;
+      }
+    }
+
+    document.querySelectorAll('.stars').forEach((group) => {
+      const target = group.dataset.target;
+      const label = document.getElementById(`${target}Label`);
+
+      if (ratings[target] > 0) {
+        paintStars(group, ratings[target], 'filled');
+        label.textContent = LABELS[ratings[target]];
+      }
+
+      group.querySelectorAll('i').forEach((star) => {
+        star.addEventListener('mouseenter', () => {
+          paintStars(group, Number(star.dataset.value), 'hovered');
+        });
+        star.addEventListener('mouseleave', () => {
+          group.querySelectorAll('i').forEach((s) => s.classList.remove('hovered'));
+        });
+        star.addEventListener('click', () => {
+          ratings[target] = Number(star.dataset.value);
+          paintStars(group, ratings[target], 'filled');
+          label.textContent = LABELS[ratings[target]];
+        });
+      });
+    });
+
+    updateSummaryText();
+
+    document.getElementById('ratingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (ratings.website === 0 && ratings.service === 0) {
+        showToast('Please tap at least one star before submitting.');
+        return;
+      }
+      localStorage.setItem('pixelhub_ratings', JSON.stringify({
+        website: ratings.website,
+        service: ratings.service,
+        feedback: document.getElementById('feedbackText').value.trim()
+      }));
+      updateSummaryText();
+      showToast(`Thanks! Rated Website ${ratings.website}/5 & Service ${ratings.service}/5.`);
+      document.getElementById('feedbackText').value = '';
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach((other) => {
+          other.classList.remove('open');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = `${answer.scrollHeight}px`;
+        }
+      });
+    });
+
+    // Sync cart badge from real cart array
+    function syncCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('pixelhub_cart') || '[]');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartBadge.textContent = totalQty;
+    }
+
+    // Profile dropdown sync
+    function renderProfile() {
+      const saved = localStorage.getItem('pixelhub_user');
+      if (saved) {
+        const user = JSON.parse(saved);
+        const firstName = (user.name || 'Player').split(' ')[0];
+        profileName.textContent = firstName;
+        dropdownUserName.textContent = user.name || 'Player';
+        dropdownUserPlan.textContent = user.plan || 'Free Account';
+        loggedOutMenu.style.display = 'none';
+        loggedInMenu.style.display = 'block';
+      } else {
+        profileName.textContent = '';
+        loggedOutMenu.style.display = 'block';
+        loggedInMenu.style.display = 'none';
+      }
+    }
+
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileWrapper.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileWrapper.contains(e.target)) {
+        profileWrapper.classList.remove('open');
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('pixelhub_user');
+      profileWrapper.classList.remove('open');
+      renderProfile();
+      showToast('Signed out successfully.');
+    });
+
+    // Navbar search -> product.html
+    document.getElementById('navSearch').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = e.target.value.trim();
+        window.location.href = q
+          ? `./product.html?q=${encodeURIComponent(q)}`
+          : './product.html';
+      }
+    });
+
+    // Mobile navbar
+    document.getElementById('hamburgerBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    document.getElementById('menuToggle').addEventListener('click', (e) => {
+      if (window.innerWidth <= 900) {
+        e.preventDefault();
+        document.getElementById('menuDropdown').classList.toggle('open');
+      }
+    });
+
+    syncCartBadge();
+    renderProfile();
+  </script>
 </body>
 </html>
