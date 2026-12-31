@@ -195,12 +195,27 @@
       z-index: 1001;
     }
 
+    /* Invisible hover bridge so menu stays open while moving mouse down */
+    .dropdown-menu::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -18px;
+      height: 18px;
+    }
+
     .has-dropdown:hover .dropdown-menu,
     .has-dropdown.open .dropdown-menu {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       transform: translateX(-50%) translateY(0);
+    }
+
+    .menu-col-items {
+      display: flex;
+      flex-direction: column;
     }
 
     .menu-col-title a {
@@ -218,21 +233,21 @@
       color: var(--gold);
     }
 
-    .menu-col-items small {
+    .menu-col-items > a:not(.menu-col-title a) {
       display: block;
       color: var(--text-muted);
+      text-decoration: none;
       font-size: 0.82rem;
       margin-bottom: 8px;
-      cursor: pointer;
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .menu-col-items small:hover {
+    .menu-col-items > a:not(.menu-col-title a):hover {
       color: #fff;
       transform: translateX(4px);
     }
 
-    .menu-col-items small.text-gold {
+    .menu-col-items > a.text-gold {
       color: var(--gold);
       font-weight: 600;
     }
@@ -1110,39 +1125,39 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="./index.html" class="active">Home</a></li>
       <li class="has-dropdown" id="menuDropdown">
-        <a href="#" id="menuToggle">Menu <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
+        <a href="./product.html?cat=all" id="menuToggle">Menu <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
         <div class="dropdown-menu">
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">PlayStation</a></div>
-            <small>PlayStation 4 Games</small>
-            <small>PlayStation 5 Games</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=playstation">PlayStation</a></div>
+            <a href="./product.html?cat=playstation&amp;q=ps4">PlayStation 4 Games</a>
+            <a href="./product.html?cat=playstation&amp;q=ps5">PlayStation 5 Games</a>
+            <a href="./product.html?cat=playstation" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">Gaming Accessories</a></div>
-            <small>Consoles</small>
-            <small>Controllers</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=accessories">Gaming Accessories</a></div>
+            <a href="./product.html?cat=accessories&amp;q=console">Consoles</a>
+            <a href="./product.html?cat=accessories&amp;q=controller">Controllers</a>
+            <a href="./product.html?cat=accessories" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">NINTENDO</a></div>
-            <small>Switch Console</small>
-            <small>Switch Games</small>
-            <small>AMIIBO</small>
+            <div class="menu-col-title"><a href="./product.html?cat=nintendo">NINTENDO</a></div>
+            <a href="./product.html?cat=nintendo&amp;q=switch">Switch Console</a>
+            <a href="./product.html?cat=nintendo&amp;q=switch">Switch Games</a>
+            <a href="./product.html?cat=nintendo&amp;q=amiibo">AMIIBO</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">Gaming Peripherals</a></div>
-            <small>Controllers</small>
-            <small>Gaming Chair</small>
-            <small>Headset &amp; Graphic Card</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=peripherals">Gaming Peripherals</a></div>
+            <a href="./product.html?cat=peripherals&amp;q=controller">Controllers</a>
+            <a href="./product.html?cat=peripherals&amp;q=chair">Gaming Chair</a>
+            <a href="./product.html?cat=peripherals&amp;q=headset">Headset &amp; Graphic Card</a>
+            <a href="./product.html?cat=peripherals" class="text-gold">More</a>
           </div>
           <div class="menu-col-items">
-            <div class="menu-col-title"><a href="./product.html">Package</a></div>
-            <small>Platinum Package</small>
-            <small>Gold Package</small>
-            <small>Diamond Package</small>
-            <small class="text-gold">More</small>
+            <div class="menu-col-title"><a href="./product.html?cat=package">Package</a></div>
+            <a href="./product.html?cat=package&amp;q=platinum">Platinum Package</a>
+            <a href="./product.html?cat=package&amp;q=gold">Gold Package</a>
+            <a href="./product.html?cat=package&amp;q=diamond">Diamond Package</a>
+            <a href="./product.html?cat=package" class="text-gold">More</a>
           </div>
         </div>
       </li>
@@ -1151,7 +1166,7 @@
     </ul>
 
     <div class="search-cart-container">
-      <input type="search" placeholder="Search games..." class="search-box" aria-label="Search games">
+      <input type="search" id="navSearch" placeholder="Search games..." class="search-box" aria-label="Search games">
       <a href="./checkout.html" class="cart-icon" aria-label="Shopping Cart">
         <i class="fa-solid fa-cart-shopping"></i>
         <span class="cart-badge" id="cartBadge">0</span>
@@ -1222,7 +1237,7 @@
           <span class="section-eyebrow">Trending Now</span>
           <h2 class="section-title">Featured Drops</h2>
         </div>
-        <a href="./product.html" class="section-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="./product.html?cat=all" class="section-link">View All <i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
       <div class="games-grid">
@@ -1320,28 +1335,28 @@
       </div>
 
       <div class="category-grid">
-        <a href="./product.html" class="cat-card reveal">
+        <a href="./product.html?cat=playstation" class="cat-card reveal">
           <img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=800&q=80" alt="PlayStation Games">
           <div class="cat-info">
             <h3>PlayStation</h3>
             <span>120+ Games &amp; Gear →</span>
           </div>
         </a>
-        <a href="./product.html" class="cat-card reveal">
+        <a href="./product.html?cat=nintendo" class="cat-card reveal">
           <img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=800&q=80" alt="Nintendo Switch">
           <div class="cat-info">
             <h3>Nintendo</h3>
             <span>Switch &amp; Amiibo →</span>
           </div>
         </a>
-        <a href="./product.html" class="cat-card reveal">
+        <a href="./product.html?cat=accessories" class="cat-card reveal">
           <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="PC Gaming Rig">
           <div class="cat-info">
-            <h3>PC Gaming</h3>
-            <span>GPUs &amp; Digital Keys →</span>
+            <h3>Accessories</h3>
+            <span>Consoles &amp; Controllers →</span>
           </div>
         </a>
-        <a href="./product.html" class="cat-card reveal">
+        <a href="./product.html?cat=peripherals" class="cat-card reveal">
           <img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80" alt="Gaming Headset">
           <div class="cat-info">
             <h3>Peripherals</h3>
@@ -1486,10 +1501,12 @@
     const cartBadge = document.getElementById('cartBadge');
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
+    const navSearch = document.getElementById('navSearch');
 
-    let cartCount = 0;
+    let cartCount = parseInt(localStorage.getItem('pixelhub_cart_count') || '0', 10);
+    cartBadge.textContent = cartCount;
+
     let toastTimer;
-
     function showToast(message) {
       toastText.textContent = message;
       toast.classList.add('show');
@@ -1509,10 +1526,21 @@
       }
     });
 
-    // Add to cart feedback
+    // Navbar search -> jump to product.html
+    navSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = navSearch.value.trim();
+        window.location.href = q
+          ? `./product.html?q=${encodeURIComponent(q)}`
+          : './product.html';
+      }
+    });
+
+    // Add to cart feedback + localStorage sync
     document.querySelectorAll('.btn-cart').forEach((btn) => {
       btn.addEventListener('click', () => {
         cartCount++;
+        localStorage.setItem('pixelhub_cart_count', cartCount);
         cartBadge.textContent = cartCount;
         showToast(`${btn.dataset.title} added to cart`);
       });
