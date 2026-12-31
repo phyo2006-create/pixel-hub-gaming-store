@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pixel Hub - Checkout</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .custom-navbar {
+      background-color: #1e1e1e;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .navbar-brand {
+      color: #D4AF37;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 30px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .nav-links a.highlight {
+      color: #D4AF37;
+    }
+
+    
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: -150px;
+      width: 900px;
+      background-color: rgba(20, 20, 20, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      font-family: 'Orbitron', sans-serif;
+      z-index: 1000;
+    }
+
+    .nav-links li:hover .dropdown-menu {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .menu-col-title {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .menu-col-items small {
+      display: block;
+      color: #b0b0b0;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .menu-col-items small.text-gold {
+      color: #D4AF37;
+    }
+
+    .search-cart-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      padding: 6px 15px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      width: 180px;
+    }
+
+    .cart-icon {
+      color: #D4AF37;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    
+    .hero-section-1 {
+      background-image: url('./doctor-doom-x-spider-man-villain-and-hero-kl-1920x1080.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+    }
+
+    .cart-overlay-card {
+      background-color: rgba(20, 20, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 35px 45px;
+      width: 850px;
+      font-family: 'Orbitron', sans-serif;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .custom-cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #ffffff;
+    }
+
+    .custom-cart-table th {
+      color: #b0b0b0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .custom-cart-table td {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      vertical-align: middle;
+      font-size: 0.95rem;
+    }
+
+    .text-start { text-align: left; }
+    .text-end { text-align: right; }
+
+    .game-thumb {
+      width: 65px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 25px;
+    }
+
+    .payment-icons {
+      display: flex;
+      gap: 15px;
+      font-size: 24px;
+    }
+
+    .checkout-summary {
+      text-align: right;
+    }
+
+    .subtotal-text {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .btn-checkout {
+      background-color: #D4AF37;
+      color: #000000;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 32px;
+      cursor: pointer;
+    }
+
+    
+    .hero-section-2 {
+      background-image: url('./cyber-guy-in-cyberpunk-2077-zw-1920x1080.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .thanks-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 2px;
+    }
+
+    .thanks-divider {
+      width: 280px;
+      height: 2px;
+      background-color: #D4AF37;
+      margin: 15px auto;
+    }
+
+    .thanks-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #D4AF37;
+      letter-spacing: 3px;
+    }
+
+   
+    .footer-section {
+      background-color: #16181a;
+      color: #e0e0e0;
+      padding-top: 50px;
+    }
+
+    .footer-container {
+      width: 85%;
+      margin: 0 auto;
+    }
+
+    .footer-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      color: #ffffff;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .footer-hr {
+      border: 0;
+      border-top: 1px solid #444;
+      margin-bottom: 35px;
+    }
+
+    .footer-columns {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .footer-col {
+      width: 22%;
+    }
+
+    .footer-col p {
+      margin-bottom: 10px;
+      color: #b0b0b0;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .footer-col p.title {
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .footer-bottom-bar {
+      background-color: #1e2226;
+      padding: 20px 7.5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'Orbitron', sans-serif;
+      color: #D4AF37;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .social-icons i {
+      color: #ffffff;
+      font-size: 1.2rem;
+      margin-left: 25px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav class="custom-navbar">
+    <a class="navbar-brand" href="./index.html">PIXEL HUB</a>
+    <ul class="nav-links">
+      <li><a href="./index.html" class="active">Home</a></li>
+      <li>
+        <a href="#">Menu <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
+        <div class="dropdown-menu">
+          <div class="menu-col-items">
+            <div class="menu-col-title"><a href="./product.html">Play Station</a></div>
+            <small>Play Station 4 Games</small>
+            <small>Play Station 5 Games</small>
+            <small class="text-gold">More</small>
+          </div>
+          <div class="menu-col-items">
+            <div class="menu-col-title"><a href="./product.html">Gaming Accessories</a></div>
+            <small>Consoles</small>
+            <small>Controllers</small>
+            <small class="text-gold">More</small>
+          </div>
+          <div class="menu-col-items">
+            <div class="menu-col-title"><a href="./product.html">NINTENDO</a></div>
+            <small>Switch Console</small>
+            <small>Switch Games</small>
+            <small>AMIIBO</small>
+          </div>
+          <div class="menu-col-items">
+            <div class="menu-col-title"><a href="./product.html">Gaming Peripherals</a></div>
+            <small>Controllers</small>
+            <small>Gaming Chair</small>
+            <small>Headset & Graphic Card</small>
+            <small class="text-gold">More</small>
+          </div>
+          <div class="menu-col-items">
+            <div class="menu-col-title"><a href="./product.html">Package</a></div>
+            <small>Platinum Package</small>
+            <small>Gold Package</small>
+            <small>Diamond Package</small>
+            <small class="text-gold">More</small>
+          </div>
+        </div>
+      </li>
+      <li><a href="./contact.html">Contact Us</a></li>
+      <li><a href="./register.html" class="highlight">Sign In</a></li>
+    </ul>
+    <div class="search-cart-container">
+      <input type="search" placeholder="Search" class="search-box">
+      <a href="./checkout.html" class="cart-icon"><i class="fa-solid fa-cart-shopping"></i></a>
+    </div>
+  </nav>
+
+  <!-- Cart Overlay Section -->
+  <div class="hero-section-1">
+    <div class="cart-overlay-card">
+      <table class="custom-cart-table">
+        <thead>
+          <tr>
+            <th class="text-start" style="width: 20%;">Products</th>
+            <th class="text-start" style="width: 55%;">Description</th>
+            <th class="text-end" style="width: 25%;">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-start">
+              <img src="./porsche-911-turbo-cyberpunk-2077-johnny-silverhands-9t-1920x1080.jpg" alt="Game 1" class="game-thumb" />
+            </td>
+            <td class="text-start">The Last of Us x PS5</td>
+            <td class="text-end">200 RM</td>
+          </tr>
+          <tr>
+            <td class="text-start">
+              <img src="./cyberpunk-2077-v-4k-ef-1920x1080.jpg" alt="Game 2" class="game-thumb" />
+            </td>
+            <td class="text-start">GTA v PS5</td>
+            <td class="text-end">200 RM</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cart-footer">
+        <div class="payment-icons">
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-apple-pay"></i>
+          <i class="fa-brands fa-paypal"></i>
+          <i class="fa-regular fa-credit-card"></i>
+        </div>
+        <div class="checkout-summary">
+          <div class="subtotal-text">
+            <i class="fa-solid fa-cart-shopping" style="color: #D4AF37; margin-right: 5px;"></i>
+            Sub Total : <strong>400 RM</strong>
+          </div>
+          <button class="btn-checkout">Check Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="hero-section-2">
+    <h1 class="thanks-title">THANKS FOR BUYING</h1>
+    <div class="thanks-divider"></div>
+    <h2 class="thanks-brand">PIXEL HUB</h2>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      <h3 class="footer-heading">Contact PIXEL HUB Team</h3>
+      <hr class="footer-hr">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <p class="title">Home</p>
+          <p>About</p>
+          <p>Contacts</p>
+          <p>Information</p>
+        </div>
+        <div class="footer-col">
+          <p class="title">Services</p>
+          <p>Connection</p>
+          <p>Help</p>
+        </div>
+        <div class="footer-col">
+          <p class="title">Address</p>
+          <a href="www.gmail.com"><p>Email-phyotheingar70@gmail.com</p></a>
+          <p>Ph-1739000000</p>
+        </div>
+        <div class="footer-col">
+          <p class="title">Company</p>
+          <p>Our Services</p>
+          <p>Links</p>
+          <p>References</p>
+          <p>Team and Policy</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="footer-brand">PIXEL HUB</div>
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-facebook-messenger"></i>
+        <i class="fa-brands fa-mendeley"></i>
+        <i class="fa-solid fa-paperclip"></i>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
